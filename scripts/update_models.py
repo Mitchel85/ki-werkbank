@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aktualisiert models.json fuer BrowserForge automatisch aus dem oeffentlichen
+"""Aktualisiert models.json fuer KI-Werkbank automatisch aus dem oeffentlichen
 OpenRouter-Modellkatalog (kein API-Schluessel erforderlich).
 
 Aufruf:
@@ -103,7 +103,7 @@ def clean_label(raw_name: str, is_first: bool = False) -> str:
 
 
 def main() -> None:
-    req = urllib.request.Request(OPENROUTER_URL, headers={"User-Agent": "BrowserForge-ModelUpdater/1.0"})
+    req = urllib.request.Request(OPENROUTER_URL, headers={"User-Agent": "KI-Werkbank-ModelUpdater/1.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         catalog = json.loads(resp.read().decode("utf-8")).get("data", [])
 

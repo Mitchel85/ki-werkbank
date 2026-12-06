@@ -1,6 +1,6 @@
-# Contributing to BrowserForge 🔨
+# Contributing to KI-Werkbank 🔨
 
-First off, thank you for considering contributing to BrowserForge! It's people like you who make the open-source community such an amazing place to learn, inspire, and create.
+First off, thank you for considering contributing to KI-Werkbank! It's people like you who make the open-source community such an amazing place to learn, inspire, and create.
 
 ## How Can I Contribute?
 

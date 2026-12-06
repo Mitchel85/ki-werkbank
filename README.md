@@ -1,8 +1,8 @@
-# BrowserForge 🔨
+# KI-Werkbank
 
-**→ [Open BrowserForge Live](https://mitchel85.github.io/BrowserForge/)** (GitHub Pages – runs directly in Chrome/Edge, zero install)
+**→ [KI-Werkbank live im Browser öffnen](https://mitchel85.github.io/BrowserForge/)** (GitHub Pages – läuft direkt in Chrome/Edge, ohne Installation)
 
-BrowserForge is a zero-setup AI IDE and Native Web Agent that runs in your browser. It allows you to mount a local workspace, edit code, view documents, and leverage various flagship AI models to autonomously perform file operations right on your machine.
+**KI-Werkbank** (vormals *BrowserForge*) is a zero-setup local AI mini-agent and file workbench that runs directly in your browser. It allows you to mount a local workspace, edit code, view documents, and leverage local Ollama or flagship AI models to autonomously perform file operations right on your machine.
 
 ## ✨ Features
 * **Zero Backend:** No server component — the UI runs in your browser. UI libraries (Monaco, Tailwind, SheetJS, Mammoth, marked) are loaded from CDNs, so an internet connection is required at load time. Your workspace files stay local.

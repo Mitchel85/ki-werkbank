@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BrowserForge - Local AI IDE</title>
+    <title>KI-Werkbank – Lokaler Browser-Agent</title>
     <script>
         // CDN-Failure-Tracking: jeder CDN-Tag meldet sich bei Ladefehler.
         window.__cdnFailures = [];
@@ -71,7 +71,7 @@
     <header class="bg-gray-900 border-b border-gray-800 p-3 flex flex-col gap-3 shrink-0 z-50">
         <div class="flex flex-wrap gap-2 justify-between items-center">
             <div class="flex items-center gap-3 min-w-0">
-                <h1 class="text-xl font-bold text-blue-400 whitespace-nowrap"><i class="fa-solid fa-hammer mr-2 text-xl"></i>BrowserForge</h1>
+                <h1 class="text-xl font-bold text-blue-400 whitespace-nowrap"><i class="fa-solid fa-hammer mr-2 text-xl"></i>KI-Werkbank</h1>
                 <span class="hide-below-sm bg-blue-900 text-blue-200 text-xs px-2 py-0.5 rounded-full font-mono whitespace-nowrap">Native Web Agent v2</span>
             </div>
             <div class="header-controls flex gap-2 flex-wrap">
@@ -940,7 +940,7 @@
 
             const color = sender === 'User' ? 'text-blue-400' : (isSystem ? 'text-green-500' : 'text-purple-400');
             // AI-Markdown nur rendern, wenn marked geladen ist; alles andere strikt escapen (XSS-Schutz)
-            const content = (sender === 'BrowserForge' && typeof marked !== 'undefined')
+            const content = (sender === 'KI-Werkbank' && typeof marked !== 'undefined')
                 ? sanitizeHtml(marked.parse(message))
                 : escapeHtml(message);
             const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -964,7 +964,7 @@
 
         function exportChat() {
             const chatEls = document.querySelectorAll('#chat-output > div');
-            let md = `# BrowserForge Chat Export\n_${new Date().toLocaleString('en-US')}_\n\n---\n\n`;
+            let md = `# KI-Werkbank Chat Export\n_${new Date().toLocaleString('de-DE')}_\n\n---\n\n`;
             chatEls.forEach(el => {
                 const sender = el.querySelector('span')?.textContent || 'Unknown';
                 const content = el.querySelector('.prose')?.textContent || '';
@@ -973,7 +973,7 @@
             const blob = new Blob([md], { type: 'text/markdown' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = `browserforge-chat-${Date.now()}.md`;
+            a.download = `ki-werkbank-chat-${Date.now()}.md`;
             a.click();
         }
 
@@ -981,7 +981,7 @@
         //  CORE: UNIVERSAL API ROUTER
         // =========================================================
         function buildSystemPrompt(userPrompt) {
-            let context = `You are BrowserForge, an autonomous developer agent operating directly in the browser.
+            let context = `You are KI-Werkbank, an autonomous developer and file assistant operating directly in the browser.
 You can read, write, delete, and rename files.
 
 Current Workspace: "${dirHandle?.name || 'None'}"
@@ -1293,12 +1293,12 @@ Always reply in English.`;
                 parsed = JSON.parse(cleanedJson);
             } catch (e) {
                 // Not JSON — treat as plain Markdown response
-                appendToChat('BrowserForge', aiResponseText);
+                appendToChat('KI-Werkbank', aiResponseText);
                 return;
             }
 
             if (parsed.message) {
-                appendToChat('BrowserForge', parsed.message);
+                appendToChat('KI-Werkbank', parsed.message);
             }
 
             if (parsed.operations && Array.isArray(parsed.operations)) {
@@ -1435,7 +1435,7 @@ Always reply in English.`;
             const banner = document.createElement('div');
             banner.id = 'cdn-banner';
             const text = document.createElement('span');
-            text.textContent = '⚠️ Offline / CDN failure — BrowserForge could not load: ' + names.join(', ') +
+            text.textContent = '⚠️ Offline / CDN failure — KI-Werkbank could not load: ' + names.join(', ') +
                 '. Check your internet connection and reload the page. File tree, chat and PDF preview still work; the listed features are unavailable.';
             const dismiss = document.createElement('button');
             dismiss.textContent = '✕ Dismiss';
