@@ -113,14 +113,13 @@
                 <label class="block text-[10px] text-gray-500 uppercase font-bold mb-1">Base URL</label>
                 <input type="text" id="api-baseurl" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-white font-mono">
             </div>
-            <div class="flex-[1.5] min-w-[200px]">
-                <label class="block text-[10px] text-gray-500 uppercase font-bold mb-1">Model</label>
+            <div class="flex-[1.5] min-w-[220px]">
+                <label class="block text-[10px] text-gray-500 uppercase font-bold mb-1">Model (auswählen oder frei eintippen)</label>
                 <div class="flex gap-1">
-                    <select id="api-model-select" onchange="onModelSelectChange()" class="flex-1 bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-white font-mono">
-                    </select>
-                    <input type="text" id="api-model-custom" placeholder="type custom model…" class="flex-1 bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-white font-mono hidden">
-                    <button onclick="toggleCustomModelInput()" class="bg-gray-700 hover:bg-gray-600 text-gray-400 hover:text-white px-2 rounded text-[10px] transition" title="Toggle custom model input">
-                        <i class="fa-solid fa-pen"></i>
+                    <input type="text" id="api-model-input" list="api-model-list" placeholder="Modell wählen oder eintippen…" autocomplete="off" class="flex-1 bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-white font-mono">
+                    <datalist id="api-model-list"></datalist>
+                    <button type="button" onclick="clearModelInput()" class="bg-gray-700 hover:bg-gray-600 text-gray-300 hover:text-white px-2 rounded text-[10px] transition" title="Feld leeren, um alle Modelle zu sehen oder eigenes einzutippen">
+                        <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
             </div>
@@ -441,50 +440,32 @@
         function updateApiDefaults() {
             const provider = document.getElementById('api-provider').value;
             const baseUrlInput = document.getElementById('api-baseurl');
-            const modelSelect = document.getElementById('api-model-select');
+            const modelInput = document.getElementById('api-model-input');
+            const modelList = document.getElementById('api-model-list');
 
             const config = PROVIDER_CONFIG[provider] || PROVIDER_CONFIG.custom;
 
             baseUrlInput.value = config.url;
 
-            // Populate model dropdown
-            modelSelect.innerHTML = '';
+            // Populate datalist suggestions while keeping free-text entry always enabled
+            modelList.innerHTML = '';
             for (const m of config.models) {
                 const opt = document.createElement('option');
                 opt.value = m.value;
-                opt.textContent = m.label;
-                modelSelect.appendChild(opt);
+                opt.label = m.label;
+                modelList.appendChild(opt);
             }
-
-            // Reset custom input if visible
-            if (useCustomModelInput) {
-                document.getElementById('api-model-custom').value = config.models[0]?.value || '';
-            }
+            modelInput.value = config.models[0]?.value || '';
         }
 
         function getSelectedModel() {
-            if (useCustomModelInput) {
-                const custom = document.getElementById('api-model-custom').value.trim();
-                return custom || document.getElementById('api-model-select').value;
-            }
-            return document.getElementById('api-model-select').value;
+            return document.getElementById('api-model-input').value.trim();
         }
 
-        function onModelSelectChange() { /* value read via getSelectedModel() */ }
-
-        function toggleCustomModelInput() {
-            useCustomModelInput = !useCustomModelInput;
-            const selectEl = document.getElementById('api-model-select');
-            const customEl = document.getElementById('api-model-custom');
-            if (useCustomModelInput) {
-                selectEl.classList.add('hidden');
-                customEl.classList.remove('hidden');
-                customEl.value = selectEl.value;
-                customEl.focus();
-            } else {
-                selectEl.classList.remove('hidden');
-                customEl.classList.add('hidden');
-            }
+        function clearModelInput() {
+            const input = document.getElementById('api-model-input');
+            input.value = '';
+            input.focus();
         }
 
         function getApiStyle() {
@@ -1224,8 +1205,9 @@ Always reply in English.`;
                     const data = await res.json();
                     const names = (data.models || []).map(m => m.name);
                     if (names.length) {
-                        const sel = document.getElementById('api-model-select');
-                        sel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+                        const list = document.getElementById('api-model-list');
+                        list.innerHTML = names.map(n => `<option value="${n}"></option>`).join('');
+                        document.getElementById('api-model-input').value = names[0];
                         appendToChat('System', `✅ Ollama connected (${baseUrl}). Loaded ${names.length} local model(s): ${names.slice(0, 6).join(', ')}`);
                     } else {
                         appendToChat('System', `✅ Ollama reachable (${baseUrl}), but no local models installed yet (run: ollama pull llama3.1).`);
