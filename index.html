@@ -13,7 +13,7 @@
     <script src="https://cdn.tailwindcss.com" onerror="__cdnFail('tailwind')"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" onerror="__cdnFail('marked')"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" onerror="__cdnFail('fontawesome')">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" onerror="__cdnFail('xlsx')"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="__cdnFail('xlsx')"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" onerror="__cdnFail('mammoth')"></script>
 
     <style>
@@ -81,6 +81,9 @@
                 <button onclick="createNewFile()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1.5 px-3 rounded text-xs transition" title="Create new file">
                     <i class="fa-solid fa-file-circle-plus mr-1"></i> New File
                 </button>
+                <button onclick="testConnection()" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1.5 px-3 rounded text-xs transition" title="Test API / Ollama connection">
+                    <i class="fa-solid fa-plug mr-1"></i> Test
+                </button>
                 <button onclick="mountFolder()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-1.5 px-4 rounded text-xs transition shadow-lg whitespace-nowrap">
                     <i class="fa-regular fa-folder-open mr-1"></i> Mount Workspace
                 </button>
@@ -147,10 +150,33 @@
         <main class="flex-1 flex flex-col min-w-0 bg-[#1e1e1e] relative">
             <div class="drop-overlay" id="drop-overlay"><i class="fa-solid fa-cloud-arrow-up mr-2"></i> Drop file here</div>
 
-            <div id="main-overlay" class="absolute inset-0 flex items-center justify-center z-10 bg-gray-950/90 backdrop-blur-sm pointer-events-none text-center">
-                <div>
-                    <i class="fa-solid fa-code text-gray-700 text-5xl mb-4"></i>
-                    <p class="text-gray-600 font-mono text-xs">Select a file in the explorer<br>Code, Image, Word, or Excel</p>
+            <div id="main-overlay" class="absolute inset-0 flex items-center justify-center z-10 bg-gray-950/95 backdrop-blur-sm p-6">
+                <div class="max-w-lg w-full bg-gray-900 border border-gray-800 rounded-xl p-6 text-left shadow-2xl">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="bg-teal-900/60 text-teal-300 border border-teal-700/60 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Local-First Mini-Agent</span>
+                        <span class="text-xs text-gray-500">Zero Setup · Single HTML</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white mb-2">Start in 3 Steps</h2>
+                    <ol class="space-y-2 text-xs text-gray-300 mb-4 list-decimal list-inside">
+                        <li><strong class="text-white">Mount Workspace:</strong> Click <em>Mount Workspace</em> above to open a local folder (Chrome/Edge).</li>
+                        <li><strong class="text-white">Choose Model:</strong> Use local <strong class="text-teal-300">Ollama</strong> (<code>127.0.0.1:11434</code>) or enter an API key for OpenAI, Gemini, Claude, etc.</li>
+                        <li><strong class="text-white">Instruct Agent:</strong> Type or dictate your task below — the agent reads, creates, and edits files directly in your mounted folder.</li>
+                    </ol>
+                    <div id="fs-api-warning" class="hidden mb-4 p-2.5 rounded bg-amber-950/70 border border-amber-700/60 text-amber-200 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                        Your browser does not support the File System Access API. Please use <strong>Chrome</strong> or <strong>Edge</strong> to mount local folders.
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="mountFolder()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded text-xs transition cursor-pointer">
+                            <i class="fa-regular fa-folder-open mr-1"></i> Mount Workspace
+                        </button>
+                        <button onclick="testConnection()" class="bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 font-semibold py-2 px-3.5 rounded text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-plug mr-1"></i> Test Connection
+                        </button>
+                    </div>
+                    <p class="mt-4 text-[11px] text-gray-500">
+                        Privacy: API keys stay in your browser. Secret files (<code>.env</code>, <code>*.pem</code>, keys) are automatically withheld from prompts.
+                    </p>
                 </div>
             </div>
 
@@ -336,7 +362,7 @@
                 ]
             },
             ollama: {
-                url: 'http://localhost:11434',
+                url: 'http://127.0.0.1:11434',
                 apiStyle: 'ollama',
                 models: [
                     { value: 'llama3.3',              label: 'Llama 3.3' },
@@ -1165,29 +1191,63 @@ Always reply in English.`;
             throw new Error('No response content from Anthropic.');
         }
 
-        // --- API Caller: Ollama ---
+        // --- API Caller: Ollama (/api/chat) ---
         async function callOllama(baseUrl, model, systemPrompt) {
-            const endpoint = `${baseUrl}/api/generate`;
-            const payload = {
-                model: model,
-                prompt: systemPrompt + (conversationHistory.length > 1
-                    ? '\n\nPrevious chat history:\n' + conversationHistory.slice(0, -1).map(m =>
-                        `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`
-                    ).join('\n\n') + '\n\nCurrent user message: ' + conversationHistory[conversationHistory.length - 1].content
-                    : ''),
-                stream: false
-            };
-            if (currentBase64Image) payload.images = [currentBase64Image];
+            const endpoint = `${baseUrl.replace(/\/+$/, '')}/api/chat`;
+            const messages = [{ role: 'system', content: systemPrompt }];
 
+            for (const msg of conversationHistory) {
+                const entry = { role: msg.role, content: msg.content };
+                if (msg.role === 'user' && msg === conversationHistory[conversationHistory.length - 1] && currentBase64Image) {
+                    entry.images = [currentBase64Image];
+                }
+                messages.push(entry);
+            }
+
+            const payload = { model: model, messages: messages, stream: false };
             const res = await fetch(endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText} — please check the endpoint URL.`);
+            if (!res.ok) {
+                throw new Error(`HTTP ${res.status} ${res.statusText} — check Ollama URL (${endpoint}) and OLLAMA_ORIGINS if accessing from GitHub Pages.`);
+            }
             const data = await res.json();
             if (data.error) throw new Error(data.error);
-            return data.response;
+            if (data.message && typeof data.message.content === 'string') return data.message.content;
+            if (typeof data.response === 'string') return data.response;
+            throw new Error('Empty response received from Ollama.');
+        }
+
+        async function testConnection() {
+            const provider = document.getElementById('api-provider').value;
+            const baseUrl = document.getElementById('api-baseurl').value.trim().replace(/\/+$/, '');
+            if (provider === 'ollama') {
+                try {
+                    const res = await fetch(`${baseUrl}/api/tags`);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const names = (data.models || []).map(m => m.name);
+                    if (names.length) {
+                        const sel = document.getElementById('api-model-select');
+                        sel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('');
+                        appendToChat('System', `✅ Ollama connected (${baseUrl}). Loaded ${names.length} local model(s): ${names.slice(0, 6).join(', ')}`);
+                    } else {
+                        appendToChat('System', `✅ Ollama reachable (${baseUrl}), but no local models installed yet (run: ollama pull llama3.1).`);
+                    }
+                } catch (err) {
+                    appendToChat('System (Error)', `❌ Ollama not reachable at ${baseUrl} (${err.message}). Start Ollama locally and set OLLAMA_ORIGINS=${window.location.origin} if opened via HTTPS.`, true);
+                }
+            } else {
+                const key = document.getElementById('api-key').value.trim();
+                appendToChat('System', key ? `ℹ️ Provider "${provider}" configured with API key (${baseUrl}). Send a prompt to test.` : `⚠️ Provider "${provider}" requires an API key in the top bar (or switch to Ollama for free local use).`);
+            }
+        }
+
+        if (!('showDirectoryPicker' in window)) {
+            const warn = document.getElementById('fs-api-warning');
+            if (warn) warn.classList.remove('hidden');
         }
 
         // --- API Caller: OpenAI / Compatible (xAI, Mistral, DeepSeek, Qwen, Kimi, Groq, OpenRouter, LM Studio, Custom) ---
