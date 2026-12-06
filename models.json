@@ -1,0 +1,372 @@
+{
+  "updated_at": "2026-12-06",
+  "source": "https://openrouter.ai/api/v1/models",
+  "providers": {
+    "openai": {
+      "url": "https://api.openai.com/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "gpt-6.2-astra-pro",
+          "label": "⭐ GPT-6.2 Astra Pro"
+        },
+        {
+          "value": "gpt-6.2-astra",
+          "label": "GPT-6.2 Astra"
+        },
+        {
+          "value": "gpt-6.2-sol-pro",
+          "label": "GPT-6.2 Sol Pro"
+        },
+        {
+          "value": "gpt-6.2-sol",
+          "label": "GPT-6.2 Sol"
+        },
+        {
+          "value": "gpt-5.6-cyber",
+          "label": "GPT-5.6 Cyber"
+        },
+        {
+          "value": "gpt-6.1-terra-pro",
+          "label": "GPT-6.1 Terra Pro"
+        }
+      ]
+    },
+    "gemini": {
+      "url": "https://generativelanguage.googleapis.com/v1beta",
+      "apiStyle": "gemini",
+      "models": [
+        {
+          "value": "gemini-4-neon",
+          "label": "⭐ Gemini 4 Neon"
+        },
+        {
+          "value": "gemini-4-hydrogen",
+          "label": "Gemini 4 Hydrogen"
+        },
+        {
+          "value": "gemini-4-carbon",
+          "label": "Gemini 4 Carbon"
+        },
+        {
+          "value": "gemini-omni-1.2-flash",
+          "label": "Gemini Omni 1.2 Flash"
+        },
+        {
+          "value": "gemini-omni-1.1-flash",
+          "label": "Gemini Omni 1.1 Flash"
+        },
+        {
+          "value": "gemini-4-argon",
+          "label": "Gemini 4 Argon"
+        }
+      ]
+    },
+    "anthropic": {
+      "url": "https://api.anthropic.com/v1",
+      "apiStyle": "anthropic",
+      "models": [
+        {
+          "value": "claude-fable-5.2",
+          "label": "⭐ Claude Fable 5.2"
+        },
+        {
+          "value": "claude-mythos-5.2",
+          "label": "Claude Mythos 5.2"
+        },
+        {
+          "value": "claude-mythos-5",
+          "label": "Claude Mythos 5"
+        },
+        {
+          "value": "claude-mythos-5.1",
+          "label": "Claude Mythos 5.1"
+        },
+        {
+          "value": "claude-haiku-5.5",
+          "label": "Claude Haiku 5.5"
+        },
+        {
+          "value": "claude-sonnet-5.5",
+          "label": "Claude Sonnet 5.5"
+        }
+      ]
+    },
+    "xai": {
+      "url": "https://api.x.ai/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "grok-4.7",
+          "label": "⭐ Grok 4.7"
+        },
+        {
+          "value": "grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "value": "grok-4.5",
+          "label": "Grok 4.5"
+        },
+        {
+          "value": "grok-4.3",
+          "label": "Grok 4.3"
+        },
+        {
+          "value": "grok-4.20-multi-agent",
+          "label": "Grok 4.20 Multi-Agent"
+        }
+      ]
+    },
+    "mistral": {
+      "url": "https://api.mistral.ai/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "pixtral-large-2502",
+          "label": "⭐ Pixtral Large 2502"
+        },
+        {
+          "value": "mistral-large-4-0",
+          "label": "Mistral Large 4"
+        },
+        {
+          "value": "mistral-medium-3-5",
+          "label": "Mistral Medium 3.5"
+        },
+        {
+          "value": "mistral-small-2603",
+          "label": "Mistral Small 4"
+        },
+        {
+          "value": "ministral-14b-2512",
+          "label": "Ministral 3 14B 2512"
+        }
+      ]
+    },
+    "deepseek": {
+      "url": "https://api.deepseek.com/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "deepseek-v4.1-flash-1017",
+          "label": "⭐ DeepSeek V4.1 Flash 1017"
+        },
+        {
+          "value": "deepseek-v4.1-flash",
+          "label": "DeepSeek V4.1 Flash"
+        },
+        {
+          "value": "deepseek-v4-flash-vision-exp",
+          "label": "DeepSeek V4 Flash Vision Exp"
+        },
+        {
+          "value": "deepseek-v4-pro-0813",
+          "label": "DeepSeek V4 Pro 0813"
+        },
+        {
+          "value": "deepseek-v4-flash-0731",
+          "label": "DeepSeek V4 Flash 0731"
+        }
+      ]
+    },
+    "qwen": {
+      "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "qwen4-35b-a3b",
+          "label": "⭐ Qwen4 35B A3B"
+        },
+        {
+          "value": "qwen4-max",
+          "label": "Qwen4 Max"
+        },
+        {
+          "value": "qwen3.8-max-prime",
+          "label": "Qwen3.8 Max Prime"
+        },
+        {
+          "value": "qwen3.8-omni-flash",
+          "label": "Qwen3.8 Omni Flash"
+        },
+        {
+          "value": "qwen3.8-max-0902",
+          "label": "Qwen3.8 Max (0902)"
+        }
+      ]
+    },
+    "kimi": {
+      "url": "https://api.moonshot.cn/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "kimi-k3.1-pro",
+          "label": "⭐ Kimi K3.1 Pro"
+        },
+        {
+          "value": "kimi-k3",
+          "label": "Kimi K3"
+        },
+        {
+          "value": "kimi-k2.7-code",
+          "label": "Kimi K2.7 Code"
+        },
+        {
+          "value": "kimi-k2.6",
+          "label": "Kimi K2.6"
+        },
+        {
+          "value": "kimi-k2.5",
+          "label": "Kimi K2.5"
+        }
+      ]
+    },
+    "groq": {
+      "url": "https://api.groq.com/openai/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "llama-3.3-70b-versatile",
+          "label": "Llama 3.3 70B Versatile"
+        },
+        {
+          "value": "meta-llama/llama-4-scout-17b-16e-instruct",
+          "label": "Llama 4 Scout 17B"
+        },
+        {
+          "value": "qwen-qwq-32b",
+          "label": "Qwen QwQ 32B"
+        },
+        {
+          "value": "deepseek-r1-distill-llama-70b",
+          "label": "DeepSeek R1 Distill 70B"
+        },
+        {
+          "value": "llama-3.1-8b-instant",
+          "label": "Llama 3.1 8B Instant"
+        }
+      ]
+    },
+    "openrouter": {
+      "url": "https://openrouter.ai/api/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "openai/gpt-6.2-astra-pro",
+          "label": "⭐ GPT-6.2 Astra Pro"
+        },
+        {
+          "value": "openai/gpt-6.2-astra",
+          "label": "GPT-6.2 Astra"
+        },
+        {
+          "value": "google/gemini-4-neon",
+          "label": "⭐ Gemini 4 Neon"
+        },
+        {
+          "value": "google/gemini-4-hydrogen",
+          "label": "Gemini 4 Hydrogen"
+        },
+        {
+          "value": "anthropic/claude-fable-5.2",
+          "label": "⭐ Claude Fable 5.2"
+        },
+        {
+          "value": "anthropic/claude-mythos-5.2",
+          "label": "Claude Mythos 5.2"
+        },
+        {
+          "value": "x-ai/grok-4.7",
+          "label": "⭐ Grok 4.7"
+        },
+        {
+          "value": "x-ai/grok-4.6",
+          "label": "Grok 4.6"
+        },
+        {
+          "value": "mistralai/pixtral-large-2502",
+          "label": "⭐ Pixtral Large 2502"
+        },
+        {
+          "value": "mistralai/mistral-large-4-0",
+          "label": "Mistral Large 4"
+        },
+        {
+          "value": "deepseek/deepseek-v4.1-flash-1017",
+          "label": "⭐ DeepSeek V4.1 Flash 1017"
+        },
+        {
+          "value": "deepseek/deepseek-v4.1-flash",
+          "label": "DeepSeek V4.1 Flash"
+        },
+        {
+          "value": "qwen/qwen4-35b-a3b",
+          "label": "⭐ Qwen4 35B A3B"
+        },
+        {
+          "value": "qwen/qwen4-max",
+          "label": "Qwen4 Max"
+        },
+        {
+          "value": "moonshotai/kimi-k3.1-pro",
+          "label": "⭐ Kimi K3.1 Pro"
+        },
+        {
+          "value": "moonshotai/kimi-k3",
+          "label": "Kimi K3"
+        }
+      ]
+    },
+    "ollama": {
+      "url": "http://127.0.0.1:11434",
+      "apiStyle": "ollama",
+      "models": [
+        {
+          "value": "qwen3:14b",
+          "label": "Qwen 3 14B (Local)"
+        },
+        {
+          "value": "qwen2.5-coder:14b",
+          "label": "Qwen 2.5 Coder 14B"
+        },
+        {
+          "value": "llama3.3",
+          "label": "Llama 3.3"
+        },
+        {
+          "value": "gemma3:12b",
+          "label": "Gemma 3 12B"
+        },
+        {
+          "value": "deepseek-r1:14b",
+          "label": "DeepSeek R1 14B"
+        },
+        {
+          "value": "mistral",
+          "label": "Mistral"
+        }
+      ]
+    },
+    "lmstudio": {
+      "url": "http://localhost:1234/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "local-model",
+          "label": "Loaded Model (auto-detect)"
+        }
+      ]
+    },
+    "custom": {
+      "url": "http://localhost:8080/v1",
+      "apiStyle": "openai",
+      "models": [
+        {
+          "value": "custom-model",
+          "label": "Custom Model"
+        }
+      ]
+    }
+  }
+}

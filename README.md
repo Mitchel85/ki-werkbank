@@ -6,7 +6,7 @@ BrowserForge is a zero-setup AI IDE and Native Web Agent that runs in your brows
 
 ## ✨ Features
 * **Zero Backend:** No server component — the UI runs in your browser. UI libraries (Monaco, Tailwind, SheetJS, Mammoth, marked) are loaded from CDNs, so an internet connection is required at load time. Your workspace files stay local.
-* **Multi-Provider AI:** Built-in support for OpenAI, Google Gemini, Anthropic Claude, xAI, Mistral, DeepSeek, local models via Ollama/LM Studio, and more.
+* **Multi-Provider AI (Auto-Updated):** Built-in support for OpenAI, Google Gemini, Anthropic Claude, xAI, Mistral, DeepSeek, Qwen, Kimi, Groq, OpenRouter, and local models via Ollama/LM Studio. A weekly GitHub Action (`.github/workflows/update-models.yml`) refreshes `models.json` automatically; for local Ollama, clicking **Test** also auto-detects your installed models.
 * **Smart File Editor:** Integrated [Monaco Editor](https://microsoft.github.io/monaco-editor/) with syntax highlighting.
 * **Document Support:** Preview images and PDFs, read Excel (`.xlsx`) files, and parse Word (`.docx`) documents natively.
 * **Voice Dictation:** Speak your prompts directly to the agent.
