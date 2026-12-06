@@ -1,5 +1,7 @@
 # BrowserForge 🔨
 
+**→ [Open BrowserForge Live](https://mitchel85.github.io/BrowserForge/)** (GitHub Pages – runs directly in Chrome/Edge, zero install)
+
 BrowserForge is a zero-setup AI IDE and Native Web Agent that runs in your browser. It allows you to mount a local workspace, edit code, view documents, and leverage various flagship AI models to autonomously perform file operations right on your machine.
 
 ## ✨ Features
@@ -29,4 +31,8 @@ BrowserForge is a zero-setup AI IDE and Native Web Agent that runs in your brows
 * [Tailwind CSS](https://tailwindcss.com/)
 * [Monaco Editor](https://microsoft.github.io/monaco-editor/)
 * [Marked.js](https://marked.js.org/)
-* SheetJS (XLSX) & Mammoth.js (DOCX)
+* SheetJS (XLSX 0.20.3) & Mammoth.js (DOCX)
+
+---
+
+[Overview, Books & Contact (estel.email)](https://estel.email/) · [Imprint (Impressum)](https://estel.email/impressum.html) · [Privacy (Datenschutz)](https://estel.email/datenschutz.html)
