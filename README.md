@@ -5,12 +5,12 @@
 **KI-Werkbank** is a zero-setup local AI mini-agent and file workbench that runs directly in your browser. It allows you to mount a local workspace, edit code, view documents, and leverage local Ollama or flagship AI models to autonomously perform file operations right on your machine.
 
 ## ✨ Features
-* **Zero Backend:** No server component — the UI runs in your browser. UI libraries (Monaco, Tailwind, SheetJS, Mammoth, marked) are loaded from CDNs, so an internet connection is required at load time. Your workspace files stay local.
+* **Zero Backend:** No server component — the UI runs in your browser. UI libraries (Monaco, Tailwind, SheetJS, Mammoth, marked) are loaded from CDNs, so an internet connection is required at load time. Your workspace files stay stored locally on your machine; when you send a prompt to a cloud AI provider, the file tree and the currently open non-secret file are transmitted directly from your browser to that provider (use local Ollama for 100% local processing).
 * **Multi-Provider AI (Auto-Updated):** Built-in support for OpenAI, Google Gemini, Anthropic Claude, xAI, Mistral, DeepSeek, Qwen, Kimi, Groq, OpenRouter, and local models via Ollama/LM Studio. A weekly GitHub Action (`.github/workflows/update-models.yml`) refreshes `models.json` automatically; for local Ollama, clicking **Test** also auto-detects your installed models.
 * **Smart File Editor:** Integrated [Monaco Editor](https://microsoft.github.io/monaco-editor/) with syntax highlighting.
 * **Document Support:** Preview images and PDFs, read Excel (`.xlsx`) files, and parse Word (`.docx`) documents natively.
 * **Voice Dictation:** Speak your prompts directly to the agent.
-* **Privacy First:** API keys stay in the browser. When you send a prompt, the file tree and the content of the currently open non-secret file are sent to the selected AI provider — secret files (`.env`, `*.pem`, keys, credentials) are excluded automatically.
+* **Privacy First:** API keys are held only in browser memory for the active tab session (not persisted to `localStorage` or sent to any backend of ours — only directly to the AI provider you select). When you send a prompt, the file tree and the content of the currently open non-secret file are sent to the selected AI provider — secret files (`.env`, `*.pem`, keys, credentials) are excluded automatically.
 
 ## 🚀 How to Use
 1. Clone the repository or simply open `index.html` in a modern browser (Chrome/Edge recommended for File System API support).
