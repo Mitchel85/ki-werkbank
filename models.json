@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-15",
   "source": "https://openrouter.ai/api/v1/models",
   "providers": {
     "openai": {
@@ -7,8 +7,12 @@
       "apiStyle": "openai",
       "models": [
         {
+          "value": "gpt-6.3-astra",
+          "label": "⭐ GPT-6.3 Astra"
+        },
+        {
           "value": "gpt-6.2-astra-pro",
-          "label": "⭐ GPT-6.2 Astra Pro"
+          "label": "GPT-6.2 Astra Pro"
         },
         {
           "value": "gpt-6.2-astra",
@@ -25,10 +29,6 @@
         {
           "value": "gpt-5.6-cyber",
           "label": "GPT-5.6 Cyber"
-        },
-        {
-          "value": "gpt-6.1-terra-pro",
-          "label": "GPT-6.1 Terra Pro"
         }
       ]
     },
@@ -37,8 +37,12 @@
       "apiStyle": "gemini",
       "models": [
         {
+          "value": "gemini-nano-banana-3",
+          "label": "⭐ Nano Banana 3"
+        },
+        {
           "value": "gemini-4-neon",
-          "label": "⭐ Gemini 4 Neon"
+          "label": "Gemini 4 Neon"
         },
         {
           "value": "gemini-4-hydrogen",
@@ -55,10 +59,6 @@
         {
           "value": "gemini-omni-1.1-flash",
           "label": "Gemini Omni 1.1 Flash"
-        },
-        {
-          "value": "gemini-4-argon",
-          "label": "Gemini 4 Argon"
         }
       ]
     },
@@ -149,8 +149,12 @@
       "apiStyle": "openai",
       "models": [
         {
+          "value": "deepseek-v4.1-flash-1214",
+          "label": "⭐ DeepSeek V4.1 Flash 1214"
+        },
+        {
           "value": "deepseek-v4.1-flash-1017",
-          "label": "⭐ DeepSeek V4.1 Flash 1017"
+          "label": "DeepSeek V4.1 Flash 1017"
         },
         {
           "value": "deepseek-v4.1-flash",
@@ -163,10 +167,6 @@
         {
           "value": "deepseek-v4-pro-0813",
           "label": "DeepSeek V4 Pro 0813"
-        },
-        {
-          "value": "deepseek-v4-flash-0731",
-          "label": "DeepSeek V4 Flash 0731"
         }
       ]
     },
@@ -253,20 +253,20 @@
       "apiStyle": "openai",
       "models": [
         {
-          "value": "openai/gpt-6.2-astra-pro",
-          "label": "⭐ GPT-6.2 Astra Pro"
+          "value": "openai/gpt-6.3-astra",
+          "label": "⭐ GPT-6.3 Astra"
         },
         {
-          "value": "openai/gpt-6.2-astra",
-          "label": "GPT-6.2 Astra"
+          "value": "openai/gpt-6.2-astra-pro",
+          "label": "GPT-6.2 Astra Pro"
+        },
+        {
+          "value": "google/gemini-nano-banana-3",
+          "label": "⭐ Nano Banana 3"
         },
         {
           "value": "google/gemini-4-neon",
-          "label": "⭐ Gemini 4 Neon"
-        },
-        {
-          "value": "google/gemini-4-hydrogen",
-          "label": "Gemini 4 Hydrogen"
+          "label": "Gemini 4 Neon"
         },
         {
           "value": "anthropic/claude-fable-5.2",
@@ -293,12 +293,12 @@
           "label": "Mistral Large 4"
         },
         {
-          "value": "deepseek/deepseek-v4.1-flash-1017",
-          "label": "⭐ DeepSeek V4.1 Flash 1017"
+          "value": "deepseek/deepseek-v4.1-flash-1214",
+          "label": "⭐ DeepSeek V4.1 Flash 1214"
         },
         {
-          "value": "deepseek/deepseek-v4.1-flash",
-          "label": "DeepSeek V4.1 Flash"
+          "value": "deepseek/deepseek-v4.1-flash-1017",
+          "label": "DeepSeek V4.1 Flash 1017"
         },
         {
           "value": "qwen/qwen4-35b-a3b",
